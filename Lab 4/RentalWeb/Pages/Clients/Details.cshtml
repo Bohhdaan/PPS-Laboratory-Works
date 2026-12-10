@@ -1,0 +1,26 @@
+@page "{id:int?}"
+@model RentalWeb.Pages.Clients.DetailsModel
+@{
+    ViewData["Title"] = Model.Client.FullName;
+}
+
+<h1>@Model.Client.FullName</h1>
+
+<dl class="row card card-body flex-row mx-0 mb-4">
+    <dt class="col-sm-3">Паспорт</dt>
+    <dd class="col-sm-9">@Model.Client.Passport</dd>
+    <dt class="col-sm-3">Адреса</dt>
+    <dd class="col-sm-9">м. @Model.Client.City, @Model.Client.StreetAddress</dd>
+    <dt class="col-sm-3">Телефон</dt>
+    <dd class="col-sm-9 mb-0">@Model.Client.Phone</dd>
+</dl>
+
+<div class="mb-4">
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Client.ClientId">Змінити</a>
+    <a class="btn btn-outline-danger" asp-page="Delete" asp-route-id="@Model.Client.ClientId">Видалити</a>
+    <a class="btn btn-outline-success" asp-page="/Rentals/Create" asp-route-clientId="@Model.Client.ClientId">Оформити прокат</a>
+    <a class="btn btn-outline-secondary" asp-page="Index">До списку</a>
+</div>
+
+<h2 class="h4">Історія прокатів</h2>
+<partial name="_RentalsTable" model="Model.Client.Rentals.OrderBy(r => r.IssueDate)" />

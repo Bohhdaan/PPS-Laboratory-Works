@@ -1,0 +1,34 @@
+@page "{id:int?}"
+@model RentalWeb.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Видалення товару";
+}
+
+<h1>Видалення товару</h1>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<dl class="row card card-body flex-row mx-0 mb-3">
+    <dt class="col-sm-3">Назва</dt>
+    <dd class="col-sm-9">@Model.Product.Name</dd>
+    <dt class="col-sm-3">Вартість товару, грн</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Product.Price)</dd>
+    <dt class="col-sm-3">Записів прокату</dt>
+    <dd class="col-sm-9 mb-0">@Model.Product.Rentals.Count</dd>
+</dl>
+
+@if (Model.Product.Rentals.Count > 0)
+{
+    <p class="alert alert-warning">
+        Товар має записи прокату, тому видалити його не можна. Спочатку видаліть ці прокати.
+    </p>
+    <a class="btn btn-outline-secondary" asp-page="Details" asp-route-id="@Model.Product.ProductId">Назад</a>
+}
+else
+{
+    <p>Ви впевнені, що хочете видалити цей товар?</p>
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Видалити</button>
+        <a class="btn btn-outline-secondary" asp-page="Index">Скасувати</a>
+    </form>
+}

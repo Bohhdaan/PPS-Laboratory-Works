@@ -1,0 +1,80 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<h1 class="mb-4">Прокат товарів</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-page="/Clients/Index">
+            <div class="card-body">
+                <div class="text-muted">Клієнти</div>
+                <div class="fs-2 fw-bold">@Model.ClientsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-page="/Products/Index">
+            <div class="card-body">
+                <div class="text-muted">Товари</div>
+                <div class="fs-2 fw-bold">@Model.ProductsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-page="/Rentals/Index">
+            <div class="card-body">
+                <div class="text-muted">Записи прокату</div>
+                <div class="fs-2 fw-bold">@Model.RentalsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-page="/Rentals/Index" asp-route-active="true">
+            <div class="card-body">
+                <div class="text-muted">Зараз у прокаті</div>
+                <div class="fs-2 fw-bold">@Model.ActiveRentalsCount</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<h2 class="h4">Клієнти з двома і більше прокатами</h2>
+<table class="table table-striped align-middle mb-4">
+    <thead>
+        <tr>
+            <th>ПІБ</th>
+            <th>Телефон</th>
+            <th>Кількість прокатів</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model.RegularClients)
+        {
+            <tr>
+                <td><a asp-page="/Clients/Details" asp-route-id="@client.ClientId">@client.FullName</a></td>
+                <td>@client.Phone</td>
+                <td>@client.RentalsCount</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2 class="h4">Web API</h2>
+<p>
+    Ті самі дані доступні через REST API у форматі <code>application/json</code>.
+    Опис API у форматі OpenAPI: <a href="~/openapi/v1.json">/openapi/v1.json</a>,
+    інтерактивна перевірка запитів: <a href="~/swagger">Swagger UI</a>.
+</p>
+<table class="table table-sm w-auto">
+    <thead>
+        <tr><th>Ресурс</th><th>Методи</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>/api/clients</code>, <code>/api/clients/{id}</code></td><td>GET, POST, PUT, DELETE, OPTIONS</td></tr>
+        <tr><td><code>/api/products</code>, <code>/api/products/{id}</code></td><td>GET, POST, PUT, DELETE, OPTIONS</td></tr>
+        <tr><td><code>/api/rentals</code>, <code>/api/rentals/{id}</code></td><td>GET, POST, PUT, DELETE, OPTIONS</td></tr>
+    </tbody>
+</table>

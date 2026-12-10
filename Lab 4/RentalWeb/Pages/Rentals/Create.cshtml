@@ -1,0 +1,20 @@
+@page
+@model RentalWeb.Pages.Rentals.CreateModel
+@{
+    ViewData["Title"] = "Оформлення прокату";
+}
+
+<h1>Оформлення прокату</h1>
+
+<form method="post" class="card card-body">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <partial name="_RentalFields" for="Rental" />
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Зберегти</button>
+        <a class="btn btn-outline-secondary" asp-page="Index">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,13 @@
+@page "{id:int?}"
+@model RentalWeb.Pages.Rentals.DetailsModel
+@{
+    ViewData["Title"] = $"Прокат №{Model.Rental.RentalId}";
+}
+
+<h1>Прокат №@Model.Rental.RentalId</h1>
+
+<partial name="_RentalSummary" model="Model.Rental" />
+
+<a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Rental.RentalId">Змінити</a>
+<a class="btn btn-outline-danger" asp-page="Delete" asp-route-id="@Model.Rental.RentalId">Видалити</a>
+<a class="btn btn-outline-secondary" asp-page="Index">До списку</a>

@@ -1,0 +1,13 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Помилка";
+}
+
+<h1 class="text-danger">Помилка</h1>
+<p>Під час обробки запиту сталася помилка.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p>Ідентифікатор запиту: <code>@Model.RequestId</code></p>
+}

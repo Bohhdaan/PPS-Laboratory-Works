@@ -1,0 +1,36 @@
+@page "{id:int?}"
+@model RentalWeb.Pages.Clients.DeleteModel
+@{
+    ViewData["Title"] = "Видалення клієнта";
+}
+
+<h1>Видалення клієнта</h1>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<dl class="row card card-body flex-row mx-0 mb-3">
+    <dt class="col-sm-3">ПІБ</dt>
+    <dd class="col-sm-9">@Model.Client.FullName</dd>
+    <dt class="col-sm-3">Паспорт</dt>
+    <dd class="col-sm-9">@Model.Client.Passport</dd>
+    <dt class="col-sm-3">Телефон</dt>
+    <dd class="col-sm-9">@Model.Client.Phone</dd>
+    <dt class="col-sm-3">Записів прокату</dt>
+    <dd class="col-sm-9 mb-0">@Model.Client.Rentals.Count</dd>
+</dl>
+
+@if (Model.Client.Rentals.Count > 0)
+{
+    <p class="alert alert-warning">
+        У клієнта є записи прокату, тому видалити його не можна. Спочатку видаліть його прокати.
+    </p>
+    <a class="btn btn-outline-secondary" asp-page="Details" asp-route-id="@Model.Client.ClientId">Назад</a>
+}
+else
+{
+    <p>Ви впевнені, що хочете видалити цього клієнта?</p>
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Видалити</button>
+        <a class="btn btn-outline-secondary" asp-page="Index">Скасувати</a>
+    </form>
+}

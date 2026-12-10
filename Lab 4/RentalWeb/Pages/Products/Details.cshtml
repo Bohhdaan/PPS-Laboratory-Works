@@ -1,0 +1,26 @@
+@page "{id:int?}"
+@model RentalWeb.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<h1>@Model.Product.Name</h1>
+
+<dl class="row card card-body flex-row mx-0 mb-4">
+    <dt class="col-sm-3">Опис</dt>
+    <dd class="col-sm-9">@Model.Product.Description</dd>
+    <dt class="col-sm-3">Вартість товару, грн</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Product.Price)</dd>
+    <dt class="col-sm-3">Вартість прокату за добу, грн</dt>
+    <dd class="col-sm-9 mb-0">@Html.DisplayFor(m => m.Product.DailyRate)</dd>
+</dl>
+
+<div class="mb-4">
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Product.ProductId">Змінити</a>
+    <a class="btn btn-outline-danger" asp-page="Delete" asp-route-id="@Model.Product.ProductId">Видалити</a>
+    <a class="btn btn-outline-success" asp-page="/Rentals/Create" asp-route-productId="@Model.Product.ProductId">Видати в прокат</a>
+    <a class="btn btn-outline-secondary" asp-page="Index">До списку</a>
+</div>
+
+<h2 class="h4">Хто орендував цей товар</h2>
+<partial name="_RentalsTable" model="Model.Product.Rentals.OrderBy(r => r.IssueDate)" />

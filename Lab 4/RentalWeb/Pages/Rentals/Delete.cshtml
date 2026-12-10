@@ -1,0 +1,15 @@
+@page "{id:int?}"
+@model RentalWeb.Pages.Rentals.DeleteModel
+@{
+    ViewData["Title"] = $"Видалення прокату №{Model.Rental.RentalId}";
+}
+
+<h1>Видалення прокату №@Model.Rental.RentalId</h1>
+
+<partial name="_RentalSummary" model="Model.Rental" />
+
+<p>Ви впевнені, що хочете видалити цей запис прокату?</p>
+<form method="post">
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a class="btn btn-outline-secondary" asp-page="Index">Скасувати</a>
+</form>
