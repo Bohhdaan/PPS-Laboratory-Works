@@ -1,0 +1,9 @@
+bin/
+obj/
+*.db
+*.db-journal
+*.user
+.vs/
+.vscode/
+.idea/
+.DS_Store
