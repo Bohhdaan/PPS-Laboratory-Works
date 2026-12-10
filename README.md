@@ -9,5 +9,6 @@
 | [Lab 3](Lab%203/) | ASP.NET Core MVC | C#, .NET 10, ASP.NET Core MVC, EF Core 10, SQLite, xUnit |
 | [Lab 4](Lab%204/) | ASP.NET Core Razor Pages та Web API | C#, .NET 10, Razor Pages, Web API, EF Core 10, SQLite, OpenAPI/Swagger, xUnit |
 | [Lab 5](Lab%205/) | Blazor | C#, .NET 10, Blazor (Interactive Server), EF Core 10, SQLite, xUnit |
+| [Lab 6](Lab%206/) | Спеціалізований вебсервіс (OData) | C#, .NET 10, ASP.NET Core OData, EF Core 10, SQLite |
 
 Інструкції із запуску — у файлі `README.md` кожної лабораторної.
