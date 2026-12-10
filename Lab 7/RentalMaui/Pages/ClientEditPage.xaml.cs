@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
 using RentalMaui.Data;
 using RentalMaui.Models;
@@ -5,7 +6,7 @@ using RentalMaui.Services;
 
 namespace RentalMaui.Pages;
 
-public partial class ClientEditPage : ContentPage, IQueryAttributable
+public partial class ClientEditPage : ContentPage, IQueryAttributable, IRecipient<DataChangedMessage>
 {
     private readonly IDbContextFactory<RentalContext> _dbFactory;
     private readonly RentalRules _rules;
@@ -16,6 +17,24 @@ public partial class ClientEditPage : ContentPage, IQueryAttributable
         InitializeComponent();
         _dbFactory = dbFactory;
         _rules = rules;
+        WeakReferenceMessenger.Default.Register(this);
+    }
+
+    // Після оформлення прокату з картки історія прокатів оновлюється
+    public async void Receive(DataChangedMessage message)
+    {
+        if (_client.ClientId == 0)
+        {
+            return;
+        }
+
+        await SafeDb.RunAsync(this, async () =>
+        {
+            await using var db = await _dbFactory.CreateDbContextAsync();
+            var rentals = await db.Rentals.AsNoTracking().Include(r => r.Product)
+                .Where(r => r.ClientId == _client.ClientId).OrderBy(r => r.IssueDate).ToListAsync();
+            RentalViews.Fill(HistoryList, rentals, showClient: false);
+        });
     }
 
     // Отримує id клієнта з адреси навігації: ClientEditPage?id=5
@@ -27,6 +46,11 @@ public partial class ClientEditPage : ContentPage, IQueryAttributable
             return;
         }
 
+        await SafeDb.RunAsync(this, () => LoadAsync(id));
+    }
+
+    private async Task LoadAsync(int id)
+    {
         await using var db = await _dbFactory.CreateDbContextAsync();
         var client = await db.Clients
             .AsNoTracking()
@@ -58,6 +82,14 @@ public partial class ClientEditPage : ContentPage, IQueryAttributable
     }
 
     private async void OnSaveClicked(object? sender, EventArgs e)
+    {
+        // Кнопка вимикається на час збереження, щоб подвійне натискання не створило дубль
+        SaveButton.IsEnabled = false;
+        await SafeDb.RunAsync(this, SaveAsync);
+        SaveButton.IsEnabled = true;
+    }
+
+    private async Task SaveAsync()
     {
         _client.LastName = LastNameEntry.Text?.Trim() ?? "";
         _client.FirstName = FirstNameEntry.Text?.Trim() ?? "";
@@ -112,7 +144,9 @@ public partial class ClientEditPage : ContentPage, IQueryAttributable
         }
     }
 
-    private async void OnDeleteClicked(object? sender, EventArgs e)
+    private async void OnDeleteClicked(object? sender, EventArgs e) => await SafeDb.RunAsync(this, DeleteAsync);
+
+    private async Task DeleteAsync()
     {
         await using var db = await _dbFactory.CreateDbContextAsync();
 

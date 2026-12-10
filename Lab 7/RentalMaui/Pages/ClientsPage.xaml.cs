@@ -18,7 +18,7 @@ public partial class ClientsPage : ContentPage, IRecipient<DataChangedMessage>
     }
 
     // Отримує повідомлення від форм і оновлює список
-    public async void Receive(DataChangedMessage message) => await LoadAsync();
+    public async void Receive(DataChangedMessage message) => await SafeDb.RunAsync(this, LoadAsync);
 
     private bool _loaded;
 
@@ -28,7 +28,7 @@ public partial class ClientsPage : ContentPage, IRecipient<DataChangedMessage>
         if (!_loaded)
         {
             _loaded = true;
-            await LoadAsync();
+            await SafeDb.RunAsync(this, LoadAsync);
         }
     }
 
@@ -49,7 +49,7 @@ public partial class ClientsPage : ContentPage, IRecipient<DataChangedMessage>
         CountLabel.Text = $"Усього клієнтів: {clients.Count}";
     }
 
-    private async void OnSearchChanged(object? sender, TextChangedEventArgs e) => await LoadAsync();
+    private async void OnSearchChanged(object? sender, TextChangedEventArgs e) => await SafeDb.RunAsync(this, LoadAsync);
 
     private async void OnAddClicked(object? sender, EventArgs e) =>
         await Shell.Current.GoToAsync(nameof(ClientEditPage));

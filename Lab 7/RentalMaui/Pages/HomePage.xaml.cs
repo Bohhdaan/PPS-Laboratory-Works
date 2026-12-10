@@ -19,7 +19,7 @@ public partial class HomePage : ContentPage, IRecipient<DataChangedMessage>
         WeakReferenceMessenger.Default.Register(this);
     }
 
-    public async void Receive(DataChangedMessage message) => await LoadAsync();
+    public async void Receive(DataChangedMessage message) => await SafeDb.RunAsync(this, LoadAsync);
 
     protected override async void OnAppearing()
     {
@@ -27,7 +27,7 @@ public partial class HomePage : ContentPage, IRecipient<DataChangedMessage>
         if (!_loaded)
         {
             _loaded = true;
-            await LoadAsync();
+            await SafeDb.RunAsync(this, LoadAsync);
         }
     }
 

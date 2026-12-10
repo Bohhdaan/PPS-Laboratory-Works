@@ -26,7 +26,7 @@
             <Editor x:Name="DescriptionEditor" HeightRequest="90" />
 
             <HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
-                <Button Text="Зберегти" Clicked="OnSaveClicked" />
+                <Button x:Name="SaveButton" Text="Зберегти" Clicked="OnSaveClicked" />
                 <Button x:Name="DeleteButton" Text="Видалити" Style="{StaticResource DangerButton}" Clicked="OnDeleteClicked" IsVisible="False" />
                 <Button x:Name="NewRentalButton" Text="Видати в прокат" Clicked="OnNewRentalClicked" IsVisible="False" />
             </HorizontalStackLayout>

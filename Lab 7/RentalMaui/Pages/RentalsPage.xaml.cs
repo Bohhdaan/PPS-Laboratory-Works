@@ -18,7 +18,7 @@ public partial class RentalsPage : ContentPage, IRecipient<DataChangedMessage>
     }
 
     // Отримує повідомлення від форм і оновлює список
-    public async void Receive(DataChangedMessage message) => await LoadAsync();
+    public async void Receive(DataChangedMessage message) => await SafeDb.RunAsync(this, LoadAsync);
 
     private bool _loaded;
 
@@ -28,7 +28,7 @@ public partial class RentalsPage : ContentPage, IRecipient<DataChangedMessage>
         if (!_loaded)
         {
             _loaded = true;
-            await LoadAsync();
+            await SafeDb.RunAsync(this, LoadAsync);
         }
     }
 
@@ -52,7 +52,7 @@ public partial class RentalsPage : ContentPage, IRecipient<DataChangedMessage>
         CountLabel.Text = $"Усього записів: {rentals.Count}";
     }
 
-    private async void OnFilterChanged(object? sender, EventArgs e) => await LoadAsync();
+    private async void OnFilterChanged(object? sender, EventArgs e) => await SafeDb.RunAsync(this, LoadAsync);
 
     private async void OnAddClicked(object? sender, EventArgs e) =>
         await Shell.Current.GoToAsync(nameof(RentalEditPage));

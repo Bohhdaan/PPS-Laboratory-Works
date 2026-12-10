@@ -1,4 +1,5 @@
 using System.Globalization;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
 using RentalMaui.Data;
 using RentalMaui.Models;
@@ -6,7 +7,7 @@ using RentalMaui.Services;
 
 namespace RentalMaui.Pages;
 
-public partial class ProductEditPage : ContentPage, IQueryAttributable
+public partial class ProductEditPage : ContentPage, IQueryAttributable, IRecipient<DataChangedMessage>
 {
     private readonly IDbContextFactory<RentalContext> _dbFactory;
     private readonly RentalRules _rules;
@@ -17,6 +18,24 @@ public partial class ProductEditPage : ContentPage, IQueryAttributable
         InitializeComponent();
         _dbFactory = dbFactory;
         _rules = rules;
+        WeakReferenceMessenger.Default.Register(this);
+    }
+
+    // Після оформлення прокату з картки історія прокатів оновлюється
+    public async void Receive(DataChangedMessage message)
+    {
+        if (_product.ProductId == 0)
+        {
+            return;
+        }
+
+        await SafeDb.RunAsync(this, async () =>
+        {
+            await using var db = await _dbFactory.CreateDbContextAsync();
+            var rentals = await db.Rentals.AsNoTracking().Include(r => r.Client).Include(r => r.Product)
+                .Where(r => r.ProductId == _product.ProductId).OrderBy(r => r.IssueDate).ToListAsync();
+            RentalViews.Fill(HistoryList, rentals, showClient: true);
+        });
     }
 
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -27,6 +46,11 @@ public partial class ProductEditPage : ContentPage, IQueryAttributable
             return;
         }
 
+        await SafeDb.RunAsync(this, () => LoadAsync(id));
+    }
+
+    private async Task LoadAsync(int id)
+    {
         await using var db = await _dbFactory.CreateDbContextAsync();
         var product = await db.Products
             .AsNoTracking()
@@ -54,6 +78,14 @@ public partial class ProductEditPage : ContentPage, IQueryAttributable
     }
 
     private async void OnSaveClicked(object? sender, EventArgs e)
+    {
+        // Кнопка вимикається на час збереження, щоб подвійне натискання не створило дубль
+        SaveButton.IsEnabled = false;
+        await SafeDb.RunAsync(this, SaveAsync);
+        SaveButton.IsEnabled = true;
+    }
+
+    private async Task SaveAsync()
     {
         var errors = new List<string>();
 
@@ -114,7 +146,9 @@ public partial class ProductEditPage : ContentPage, IQueryAttributable
         return 0;
     }
 
-    private async void OnDeleteClicked(object? sender, EventArgs e)
+    private async void OnDeleteClicked(object? sender, EventArgs e) => await SafeDb.RunAsync(this, DeleteAsync);
+
+    private async Task DeleteAsync()
     {
         await using var db = await _dbFactory.CreateDbContextAsync();
 

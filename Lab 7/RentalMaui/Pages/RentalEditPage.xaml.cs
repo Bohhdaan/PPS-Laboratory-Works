@@ -32,7 +32,7 @@ public partial class RentalEditPage : ContentPage, IQueryAttributable
         if (!_loaded)
         {
             _loaded = true;
-            await LoadAsync(_query);
+            await SafeDb.RunAsync(this, () => LoadAsync(_query));
         }
     }
 
@@ -129,6 +129,14 @@ public partial class RentalEditPage : ContentPage, IQueryAttributable
 
     private async void OnSaveClicked(object? sender, EventArgs e)
     {
+        // Кнопка вимикається на час збереження, щоб подвійне натискання не створило дубль
+        SaveButton.IsEnabled = false;
+        await SafeDb.RunAsync(this, SaveAsync);
+        SaveButton.IsEnabled = true;
+    }
+
+    private async Task SaveAsync()
+    {
         var rental = ReadForm();
 
         var errors = ModelValidator.Validate(rental);
@@ -162,7 +170,9 @@ public partial class RentalEditPage : ContentPage, IQueryAttributable
         }
     }
 
-    private async void OnDeleteClicked(object? sender, EventArgs e)
+    private async void OnDeleteClicked(object? sender, EventArgs e) => await SafeDb.RunAsync(this, DeleteAsync);
+
+    private async Task DeleteAsync()
     {
         if (!await DisplayAlertAsync("Видалення", $"Видалити запис прокату №{_rentalId}?", "Видалити", "Скасувати"))
         {
