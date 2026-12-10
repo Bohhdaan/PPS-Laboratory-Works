@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalMaui.Pages.ProductEditPage"
+             Title="Товар">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="760">
+            <Label x:Name="ErrorsLabel" Style="{StaticResource Errors}" IsVisible="False" />
+
+            <Label Text="Назва" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="NameEntry" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Вартість товару, грн" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="PriceEntry" Keyboard="Numeric" Placeholder="6500.00" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Вартість прокату за добу, грн" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="DailyRateEntry" Keyboard="Numeric" Placeholder="250.00" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Опис" Style="{StaticResource FieldLabel}" />
+            <Editor x:Name="DescriptionEditor" HeightRequest="90" />
+
+            <HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
+                <Button Text="Зберегти" Clicked="OnSaveClicked" />
+                <Button x:Name="DeleteButton" Text="Видалити" Style="{StaticResource DangerButton}" Clicked="OnDeleteClicked" IsVisible="False" />
+                <Button x:Name="NewRentalButton" Text="Видати в прокат" Clicked="OnNewRentalClicked" IsVisible="False" />
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout x:Name="HistorySection" IsVisible="False" Margin="0,24,0,0">
+                <Label Text="Хто орендував цей товар" Style="{StaticResource Title}" Margin="0,0,0,8" />
+                <VerticalStackLayout x:Name="HistoryList" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

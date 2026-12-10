@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RentalMaui.Models"
+             x:Class="RentalMaui.Pages.ClientsPage"
+             Title="Клієнти">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Додати клієнта" Clicked="OnAddClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
+        <SearchBar x:Name="SearchBox" Placeholder="Пошук за прізвищем, ім'ям або телефоном" TextChanged="OnSearchChanged" />
+
+        <CollectionView x:Name="ClientsList" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnClientSelected">
+            <CollectionView.EmptyView>
+                <Label Text="Клієнтів не знайдено" HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Client">
+                    <Border Style="{StaticResource ItemCard}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding FullName}" Style="{StaticResource Title}" />
+                                <Label Style="{StaticResource Subtitle}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Паспорт " />
+                                            <Span Text="{Binding Passport}" />
+                                            <Span Text="  ·  " />
+                                            <Span Text="{Binding Phone}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Style="{StaticResource Subtitle}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="м. " />
+                                            <Span Text="{Binding City}" />
+                                            <Span Text=", " />
+                                            <Span Text="{Binding StreetAddress}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" VerticalOptions="Center" Style="{StaticResource Subtitle}"
+                                   Text="{Binding Rentals.Count, StringFormat='Прокатів: {0}'}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="CountLabel" Grid.Row="2" Style="{StaticResource Subtitle}" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalMaui.Pages.ClientEditPage"
+             Title="Клієнт">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="760">
+            <Label x:Name="ErrorsLabel" Style="{StaticResource Errors}" IsVisible="False" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Прізвище" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="LastNameEntry" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Ім'я" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="FirstNameEntry" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2">
+                    <Label Text="По батькові" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="MiddleNameEntry" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Серія паспорта" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="PassportSeriesEntry" Placeholder="КВ" MaxLength="2" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Номер паспорта" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="PassportNumberEntry" Placeholder="123456" MaxLength="6" Keyboard="Numeric" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2">
+                    <Label Text="Телефон" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="PhoneEntry" Placeholder="+380671234567" Keyboard="Telephone" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Місто" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="CityEntry" />
+            <Label Text="Вулиця, будинок, квартира" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="StreetAddressEntry" Placeholder="вул. Хрещатик, 22, кв. 14" />
+
+            <HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
+                <Button Text="Зберегти" Clicked="OnSaveClicked" />
+                <Button x:Name="DeleteButton" Text="Видалити" Style="{StaticResource DangerButton}" Clicked="OnDeleteClicked" IsVisible="False" />
+                <Button x:Name="NewRentalButton" Text="Оформити прокат" Clicked="OnNewRentalClicked" IsVisible="False" />
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout x:Name="HistorySection" IsVisible="False" Margin="0,24,0,0">
+                <Label Text="Історія прокатів" Style="{StaticResource Title}" Margin="0,0,0,8" />
+                <VerticalStackLayout x:Name="HistoryList" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

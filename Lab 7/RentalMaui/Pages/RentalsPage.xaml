@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RentalMaui.Models"
+             x:Class="RentalMaui.Pages.RentalsPage"
+             Title="Записи прокату">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Оформити прокат" Clicked="OnAddClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <SearchBar x:Name="SearchBox" Placeholder="Пошук за клієнтом або товаром" TextChanged="OnFilterChanged" />
+            <CheckBox x:Name="ActiveOnly" Grid.Column="1" CheckedChanged="OnFilterChanged" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="Лише не повернені" VerticalOptions="Center" />
+        </Grid>
+
+        <CollectionView x:Name="RentalsList" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnRentalSelected">
+            <CollectionView.EmptyView>
+                <Label Text="Записів прокату не знайдено" HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Rental">
+                    <Border Style="{StaticResource ItemCard}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Style="{StaticResource Title}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding RentalId, StringFormat='№{0}  '}" />
+                                            <Span Text="{Binding Product.Name}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Client.FullName}" />
+                                <Label Style="{StaticResource Subtitle}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding IssueDate, StringFormat='{0:dd.MM.yyyy} — '}" />
+                                            <Span Text="{Binding ReturnDate, StringFormat='{0:dd.MM.yyyy}', TargetNullValue='не повернено'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding Cost, StringFormat='{0:0.00} грн', TargetNullValue='у прокаті'}" FontAttributes="Bold" HorizontalOptions="End" />
+                                <Label Text="{Binding Product.DailyRate, StringFormat='{0:0.00} грн/доба'}" Style="{StaticResource Subtitle}" HorizontalOptions="End" />
+                                <Label Text="{Binding Days, StringFormat='діб: {0}'}" Style="{StaticResource Subtitle}" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="CountLabel" Grid.Row="2" Style="{StaticResource Subtitle}" />
+    </Grid>
+</ContentPage>

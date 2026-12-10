@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RentalMaui.Models"
+             x:Class="RentalMaui.Pages.ProductsPage"
+             Title="Товари">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Додати товар" Clicked="OnAddClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
+        <SearchBar x:Name="SearchBox" Placeholder="Пошук за назвою" TextChanged="OnSearchChanged" />
+
+        <CollectionView x:Name="ProductsList" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnProductSelected">
+            <CollectionView.EmptyView>
+                <Label Text="Товарів не знайдено" HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Product">
+                    <Border Style="{StaticResource ItemCard}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" Style="{StaticResource Title}" />
+                                <Label Text="{Binding Description}" Style="{StaticResource Subtitle}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding DailyRate, StringFormat='{0:0.00} грн/доба'}" FontAttributes="Bold" HorizontalOptions="End" />
+                                <Label Text="{Binding Price, StringFormat='вартість {0:0.00} грн'}" Style="{StaticResource Subtitle}" HorizontalOptions="End" />
+                                <Label Text="{Binding Rentals.Count, StringFormat='прокатів: {0}'}" Style="{StaticResource Subtitle}" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="CountLabel" Grid.Row="2" Style="{StaticResource Subtitle}" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalMaui.Pages.RentalEditPage"
+             Title="Прокат">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="760">
+            <Label x:Name="ErrorsLabel" Style="{StaticResource Errors}" IsVisible="False" />
+
+            <Label Text="Клієнт" Style="{StaticResource FieldLabel}" />
+            <Picker x:Name="ClientPicker" Title="Оберіть клієнта" ItemDisplayBinding="{Binding FullName}" />
+
+            <Label Text="Товар" Style="{StaticResource FieldLabel}" />
+            <Picker x:Name="ProductPicker" Title="Оберіть товар" ItemDisplayBinding="{Binding Name}"
+                    SelectedIndexChanged="OnValuesChanged" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Дата видачі" Style="{StaticResource FieldLabel}" />
+                    <DatePicker x:Name="IssueDatePicker" Format="dd.MM.yyyy" DateSelected="OnValuesChanged" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <HorizontalStackLayout Margin="0,4,0,0">
+                        <CheckBox x:Name="ReturnedCheck" CheckedChanged="OnValuesChanged" />
+                        <Label Text="Товар повернено" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <DatePicker x:Name="ReturnDatePicker" Format="dd.MM.yyyy" IsEnabled="False" DateSelected="OnValuesChanged" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Border Style="{StaticResource ItemCard}" Margin="0,16,0,0">
+                <Label x:Name="SummaryLabel" />
+            </Border>
+
+            <HorizontalStackLayout Spacing="10" Margin="0,12,0,0">
+                <Button Text="Зберегти" Clicked="OnSaveClicked" />
+                <Button x:Name="DeleteButton" Text="Видалити" Style="{StaticResource DangerButton}" Clicked="OnDeleteClicked" IsVisible="False" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

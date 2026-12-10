@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:RentalMaui.Pages"
+       x:Class="RentalMaui.AppShell"
+       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.TabBarBackgroundColor="White"
+       Shell.TabBarForegroundColor="{StaticResource Primary}"
+       Shell.TabBarTitleColor="{StaticResource Primary}"
+       Shell.TabBarUnselectedColor="{StaticResource Muted}">
+
+    <TabBar>
+        <ShellContent Title="Клієнти" Route="clients" ContentTemplate="{DataTemplate pages:ClientsPage}" />
+        <ShellContent Title="Товари" Route="products" ContentTemplate="{DataTemplate pages:ProductsPage}" />
+        <ShellContent Title="Прокат" Route="rentals" ContentTemplate="{DataTemplate pages:RentalsPage}" />
+    </TabBar>
+
+</Shell>
