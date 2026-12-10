@@ -1,0 +1,64 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<h1 class="mb-4">Прокат товарів</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-controller="Clients" asp-action="Index">
+            <div class="card-body">
+                <div class="text-muted">Клієнти</div>
+                <div class="fs-2 fw-bold">@Model.ClientsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-controller="Products" asp-action="Index">
+            <div class="card-body">
+                <div class="text-muted">Товари</div>
+                <div class="fs-2 fw-bold">@Model.ProductsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" asp-controller="Rentals" asp-action="Index">
+            <div class="card-body">
+                <div class="text-muted">Записи прокату</div>
+                <div class="fs-2 fw-bold">@Model.RentalsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Зараз у прокаті</div>
+                <div class="fs-2 fw-bold">@Model.ActiveRentalsCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4">Клієнти з двома і більше прокатами</h2>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>ПІБ</th>
+            <th>Телефон</th>
+            <th>Кількість прокатів</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model.RegularClients)
+        {
+            <tr>
+                <td><a asp-controller="Clients" asp-action="Details" asp-route-id="@client.ClientId">@client.FullName</a></td>
+                <td>@client.Phone</td>
+                <td>@client.RentalsCount</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-primary" asp-controller="Rentals" asp-action="Create">Оформити прокат</a>

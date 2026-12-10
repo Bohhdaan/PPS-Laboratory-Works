@@ -1,0 +1,30 @@
+@model Rental
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="ClientId" class="form-label"></label>
+        <select asp-for="ClientId" asp-items="(SelectList)ViewData[nameof(Rental.ClientId)]!" class="form-select">
+            <option value="0">— оберіть клієнта —</option>
+        </select>
+        <span asp-validation-for="ClientId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="ProductId" class="form-label"></label>
+        <select asp-for="ProductId" asp-items="(SelectList)ViewData[nameof(Rental.ProductId)]!" class="form-select">
+            <option value="0">— оберіть товар —</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="IssueDate" class="form-label"></label>
+        <input asp-for="IssueDate" type="date" class="form-control" />
+        <span asp-validation-for="IssueDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ReturnDate" class="form-label"></label>
+        <input asp-for="ReturnDate" type="date" class="form-control" />
+        <span asp-validation-for="ReturnDate" class="text-danger"></span>
+        <div class="form-text">Залиште порожнім, якщо товар ще не повернено.</div>
+    </div>
+</div>

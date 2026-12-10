@@ -1,0 +1,12 @@
+@model Rental
+@{
+    ViewData["Title"] = $"Прокат №{Model.RentalId}";
+}
+
+<h1>Прокат №@Model.RentalId</h1>
+
+<partial name="_Summary" />
+
+<a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.RentalId">Змінити</a>
+<a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.RentalId">Видалити</a>
+<a class="btn btn-outline-secondary" asp-action="Index">До списку</a>

@@ -1,0 +1,23 @@
+@model Rental
+
+<dl class="row card card-body flex-row mx-0 mb-3">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ClientId)</dt>
+    <dd class="col-sm-9">
+        <a asp-controller="Clients" asp-action="Details" asp-route-id="@Model.ClientId">@Model.Client.FullName</a>,
+        @Model.Client.Phone
+    </dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ProductId)</dt>
+    <dd class="col-sm-9">
+        <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.ProductId">@Model.Product.Name</a>
+    </dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.IssueDate)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.IssueDate)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ReturnDate)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.ReturnDate)</dd>
+    <dt class="col-sm-3">Вартість за добу, грн</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Product.DailyRate)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Days)</dt>
+    <dd class="col-sm-9">@(Model.Days?.ToString() ?? "—")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Cost)</dt>
+    <dd class="col-sm-9 mb-0">@Html.DisplayFor(m => m.Cost)</dd>
+</dl>

@@ -1,0 +1,33 @@
+@model Product
+@{
+    ViewData["Title"] = "Видалення товару";
+}
+
+<h1>Видалення товару</h1>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<dl class="row card card-body flex-row mx-0 mb-3">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Price)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Price)</dd>
+    <dt class="col-sm-3">Записів прокату</dt>
+    <dd class="col-sm-9 mb-0">@Model.Rentals.Count</dd>
+</dl>
+
+@if (Model.Rentals.Count > 0)
+{
+    <p class="alert alert-warning">
+        Товар має записи прокату, тому видалити його не можна. Спочатку видаліть ці прокати.
+    </p>
+    <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.ProductId">Назад</a>
+}
+else
+{
+    <p>Ви впевнені, що хочете видалити цей товар?</p>
+    <form asp-action="Delete" asp-route-id="@Model.ProductId" method="post">
+        <button type="submit" class="btn btn-danger">Видалити</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Скасувати</a>
+    </form>
+}

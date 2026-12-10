@@ -1,0 +1,14 @@
+@model Rental
+@{
+    ViewData["Title"] = $"Видалення прокату №{Model.RentalId}";
+}
+
+<h1>Видалення прокату №@Model.RentalId</h1>
+
+<partial name="_Summary" />
+
+<p>Ви впевнені, що хочете видалити цей запис прокату?</p>
+<form asp-action="Delete" asp-route-id="@Model.RentalId" method="post">
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Скасувати</a>
+</form>

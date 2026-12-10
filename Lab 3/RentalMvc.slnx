@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RentalMvc.Tests/RentalMvc.Tests.csproj" />
+  <Project Path="RentalMvc/RentalMvc.csproj" />
+</Solution>

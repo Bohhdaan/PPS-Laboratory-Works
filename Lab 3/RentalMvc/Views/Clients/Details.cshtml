@@ -1,0 +1,25 @@
+@model Client
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<h1>@Model.FullName</h1>
+
+<dl class="row card card-body flex-row mx-0 mb-4">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Passport)</dt>
+    <dd class="col-sm-9">@Model.Passport</dd>
+    <dt class="col-sm-3">Адреса</dt>
+    <dd class="col-sm-9">м. @Model.City, @Model.StreetAddress</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Phone)</dt>
+    <dd class="col-sm-9 mb-0">@Model.Phone</dd>
+</dl>
+
+<div class="mb-4">
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.ClientId">Змінити</a>
+    <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.ClientId">Видалити</a>
+    <a class="btn btn-outline-success" asp-controller="Rentals" asp-action="Create" asp-route-clientId="@Model.ClientId">Оформити прокат</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">До списку</a>
+</div>
+
+<h2 class="h4">Історія прокатів</h2>
+<partial name="_RentalsTable" model="Model.Rentals.OrderBy(r => r.IssueDate)" />
