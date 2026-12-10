@@ -1,0 +1,92 @@
+﻿@page "/"
+@inject IDbContextFactory<RentalContext> DbFactory
+
+<PageTitle>Головна — Прокат товарів</PageTitle>
+
+<h1 class="mb-4">Прокат товарів</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" href="clients">
+            <div class="card-body">
+                <div class="text-muted">Клієнти</div>
+                <div class="fs-2 fw-bold">@clientsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" href="products">
+            <div class="card-body">
+                <div class="text-muted">Товари</div>
+                <div class="fs-2 fw-bold">@productsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" href="rentals">
+            <div class="card-body">
+                <div class="text-muted">Записи прокату</div>
+                <div class="fs-2 fw-bold">@rentalsCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="card text-decoration-none h-100" href="rentals?active=true">
+            <div class="card-body">
+                <div class="text-muted">Зараз у прокаті</div>
+                <div class="fs-2 fw-bold">@activeCount</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<h2 class="h4">Клієнти з двома і більше прокатами</h2>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>ПІБ</th>
+            <th>Телефон</th>
+            <th>Кількість прокатів</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in regularClients)
+        {
+            <tr>
+                <td><a href="clients/@client.ClientId">@client.FullName</a></td>
+                <td>@client.Phone</td>
+                <td>@client.RentalsCount</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-primary" href="rentals/create">Оформити прокат</a>
+
+@code {
+    private int clientsCount;
+    private int productsCount;
+    private int rentalsCount;
+    private int activeCount;
+    private List<RegularClient> regularClients = [];
+
+    private record RegularClient(int ClientId, string FullName, string Phone, int RentalsCount);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        clientsCount = await db.Clients.CountAsync();
+        productsCount = await db.Products.CountAsync();
+        rentalsCount = await db.Rentals.CountAsync();
+        activeCount = await db.Rentals.CountAsync(r => r.ReturnDate == null);
+
+        regularClients = await db.Clients
+            .Where(c => c.Rentals.Count >= 2)
+            .OrderByDescending(c => c.Rentals.Count)
+            .ThenBy(c => c.LastName)
+            .Select(c => new RegularClient(c.ClientId, c.LastName + " " + c.FirstName + " " + c.MiddleName,
+                c.Phone, c.Rentals.Count))
+            .ToListAsync();
+    }
+}

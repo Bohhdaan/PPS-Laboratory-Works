@@ -1,0 +1,44 @@
+@page "/rentals/{Id:int}/edit"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject RentalRules Rules
+@inject NavigationManager Nav
+
+<PageTitle>Редагування прокату №@Id</PageTitle>
+
+<h1>Редагування прокату №@Id</h1>
+
+@if (rental is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <ModelForm Model="rental" Check="Rules.CheckRentalAsync" OnSave="SaveAsync" CancelUrl="@($"rentals/{Id}")">
+        <RentalFields Rental="rental" />
+    </ModelForm>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Rental? rental;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        rental = await db.Rentals.AsNoTracking().FirstOrDefaultAsync(r => r.RentalId == Id);
+
+        if (rental is null)
+        {
+            Nav.NotFound();
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Rentals.Update(rental!);
+        await db.SaveChangesAsync();
+        Nav.NavigateTo($"rentals/{Id}");
+    }
+}

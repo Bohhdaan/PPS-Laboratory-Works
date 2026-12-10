@@ -1,0 +1,20 @@
+<dl class="row card card-body flex-row mx-0 mb-3">
+    <dt class="col-sm-3">Клієнт</dt>
+    <dd class="col-sm-9"><a href="clients/@Rental.ClientId">@Rental.Client.FullName</a>, @Rental.Client.Phone</dd>
+    <dt class="col-sm-3">Товар</dt>
+    <dd class="col-sm-9"><a href="products/@Rental.ProductId">@Rental.Product.Name</a></dd>
+    <dt class="col-sm-3">Дата видачі</dt>
+    <dd class="col-sm-9">@Format.Date(Rental.IssueDate)</dd>
+    <dt class="col-sm-3">Дата повернення</dt>
+    <dd class="col-sm-9">@(Rental.ReturnDate is null ? "не повернено" : Format.Date(Rental.ReturnDate.Value))</dd>
+    <dt class="col-sm-3">Вартість за добу, грн</dt>
+    <dd class="col-sm-9">@Format.Money(Rental.Product.DailyRate)</dd>
+    <dt class="col-sm-3">Діб</dt>
+    <dd class="col-sm-9">@(Rental.Days?.ToString() ?? "—")</dd>
+    <dt class="col-sm-3">Сума, грн</dt>
+    <dd class="col-sm-9 mb-0">@Format.Money(Rental.Cost)</dd>
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public Rental Rental { get; set; } = default!;
+}

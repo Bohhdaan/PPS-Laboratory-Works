@@ -1,0 +1,51 @@
+@inject IDbContextFactory<RentalContext> DbFactory
+
+<div class="col-md-6">
+    <label class="form-label" for="clientId">Клієнт</label>
+    <InputSelect id="clientId" class="form-select" @bind-Value="Rental.ClientId">
+        <option value="0">— оберіть клієнта —</option>
+        @foreach (var client in clients)
+        {
+            <option value="@client.ClientId">@client.FullName</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Rental.ClientId" />
+</div>
+<div class="col-md-6">
+    <label class="form-label" for="productId">Товар</label>
+    <InputSelect id="productId" class="form-select" @bind-Value="Rental.ProductId">
+        <option value="0">— оберіть товар —</option>
+        @foreach (var product in products)
+        {
+            <option value="@product.ProductId">@product.Name (@Format.Money(product.DailyRate) грн/доба)</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Rental.ProductId" />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="issueDate">Дата видачі</label>
+    <InputDate id="issueDate" class="form-control" @bind-Value="Rental.IssueDate"
+               ParsingErrorMessage="Некоректна дата видачі" />
+    <ValidationMessage For="() => Rental.IssueDate" />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="returnDate">Дата повернення</label>
+    <InputDate id="returnDate" class="form-control" @bind-Value="Rental.ReturnDate"
+               ParsingErrorMessage="Некоректна дата повернення" />
+    <ValidationMessage For="() => Rental.ReturnDate" />
+    <div class="form-text">Залиште порожнім, якщо товар ще не повернено.</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Rental Rental { get; set; } = default!;
+
+    private List<Client> clients = [];
+    private List<Product> products = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        clients = await db.Clients.AsNoTracking().OrderBy(c => c.LastName).ThenBy(c => c.FirstName).ToListAsync();
+        products = await db.Products.AsNoTracking().OrderBy(p => p.Name).ToListAsync();
+    }
+}

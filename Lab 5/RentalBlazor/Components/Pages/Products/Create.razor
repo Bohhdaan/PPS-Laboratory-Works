@@ -1,0 +1,24 @@
+@page "/products/create"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject RentalRules Rules
+@inject NavigationManager Nav
+
+<PageTitle>Новий товар</PageTitle>
+
+<h1>Новий товар</h1>
+
+<ModelForm Model="product" Check="Rules.CheckProductAsync" OnSave="SaveAsync" CancelUrl="products">
+    <ProductFields Product="product" />
+</ModelForm>
+
+@code {
+    private Product product = new();
+
+    private async Task SaveAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Products.Add(product);
+        await db.SaveChangesAsync();
+        Nav.NavigateTo($"products/{product.ProductId}");
+    }
+}

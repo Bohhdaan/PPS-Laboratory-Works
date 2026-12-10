@@ -1,0 +1,54 @@
+@page "/products/{Id:int}"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject NavigationManager Nav
+
+@if (product is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <PageTitle>@product.Name</PageTitle>
+
+    <h1>@product.Name</h1>
+
+    <dl class="row card card-body flex-row mx-0 mb-4">
+        <dt class="col-sm-3">Опис</dt>
+        <dd class="col-sm-9">@product.Description</dd>
+        <dt class="col-sm-3">Вартість товару, грн</dt>
+        <dd class="col-sm-9">@Format.Money(product.Price)</dd>
+        <dt class="col-sm-3">Вартість прокату за добу, грн</dt>
+        <dd class="col-sm-9 mb-0">@Format.Money(product.DailyRate)</dd>
+    </dl>
+
+    <div class="mb-4">
+        <a class="btn btn-primary" href="products/@Id/edit">Змінити</a>
+        <a class="btn btn-outline-danger" href="products/@Id/delete">Видалити</a>
+        <a class="btn btn-outline-success" href="rentals/create?productId=@Id">Видати в прокат</a>
+        <a class="btn btn-outline-secondary" href="products">До списку</a>
+    </div>
+
+    <h2 class="h4">Хто орендував цей товар</h2>
+    <RentalsTable Rentals="product.Rentals.OrderBy(r => r.IssueDate)" />
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Product? product;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        product = await db.Products
+            .AsNoTracking()
+            .Include(p => p.Rentals)
+            .ThenInclude(r => r.Client)
+            .FirstOrDefaultAsync(p => p.ProductId == Id);
+
+        if (product is null)
+        {
+            Nav.NotFound();
+        }
+    }
+}

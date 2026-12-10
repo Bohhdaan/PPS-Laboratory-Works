@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RentalBlazor.Tests/RentalBlazor.Tests.csproj" />
+  <Project Path="RentalBlazor/RentalBlazor.csproj" />
+</Solution>

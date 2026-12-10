@@ -1,0 +1,44 @@
+<div class="col-md-4">
+    <label class="form-label" for="lastName">Прізвище</label>
+    <InputText id="lastName" class="form-control" @bind-Value="Client.LastName" />
+    <ValidationMessage For="() => Client.LastName" />
+</div>
+<div class="col-md-4">
+    <label class="form-label" for="firstName">Ім'я</label>
+    <InputText id="firstName" class="form-control" @bind-Value="Client.FirstName" />
+    <ValidationMessage For="() => Client.FirstName" />
+</div>
+<div class="col-md-4">
+    <label class="form-label" for="middleName">По батькові</label>
+    <InputText id="middleName" class="form-control" @bind-Value="Client.MiddleName" />
+    <ValidationMessage For="() => Client.MiddleName" />
+</div>
+<div class="col-md-2">
+    <label class="form-label" for="passportSeries">Серія паспорта</label>
+    <InputText id="passportSeries" class="form-control" placeholder="КВ" maxlength="2" @bind-Value="Client.PassportSeries" />
+    <ValidationMessage For="() => Client.PassportSeries" />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="passportNumber">Номер паспорта</label>
+    <InputText id="passportNumber" class="form-control" placeholder="123456" maxlength="6" @bind-Value="Client.PassportNumber" />
+    <ValidationMessage For="() => Client.PassportNumber" />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="phone">Телефон</label>
+    <InputText id="phone" class="form-control" placeholder="+380671234567" @bind-Value="Client.Phone" />
+    <ValidationMessage For="() => Client.Phone" />
+</div>
+<div class="col-md-4">
+    <label class="form-label" for="city">Місто</label>
+    <InputText id="city" class="form-control" @bind-Value="Client.City" />
+    <ValidationMessage For="() => Client.City" />
+</div>
+<div class="col-12">
+    <label class="form-label" for="streetAddress">Вулиця, будинок, квартира</label>
+    <InputText id="streetAddress" class="form-control" placeholder="вул. Хрещатик, 22, кв. 14" @bind-Value="Client.StreetAddress" />
+    <ValidationMessage For="() => Client.StreetAddress" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Client Client { get; set; } = default!;
+}

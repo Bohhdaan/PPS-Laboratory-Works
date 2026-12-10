@@ -1,0 +1,69 @@
+@page "/products/{Id:int}/delete"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject NavigationManager Nav
+
+<PageTitle>Видалення товару</PageTitle>
+
+<h1>Видалення товару</h1>
+
+@if (product is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <dl class="row card card-body flex-row mx-0 mb-3">
+        <dt class="col-sm-3">Назва</dt>
+        <dd class="col-sm-9">@product.Name</dd>
+        <dt class="col-sm-3">Вартість товару, грн</dt>
+        <dd class="col-sm-9">@Format.Money(product.Price)</dd>
+        <dt class="col-sm-3">Записів прокату</dt>
+        <dd class="col-sm-9 mb-0">@product.Rentals.Count</dd>
+    </dl>
+
+    @if (product.Rentals.Count > 0)
+    {
+        <p class="alert alert-warning">
+            Товар має записи прокату, тому видалити його не можна. Спочатку видаліть ці прокати.
+        </p>
+        <a class="btn btn-outline-secondary" href="products/@Id">Назад</a>
+    }
+    else
+    {
+        <p>Ви впевнені, що хочете видалити цей товар?</p>
+        <button class="btn btn-danger" @onclick="DeleteAsync">Видалити</button>
+        <a class="btn btn-outline-secondary" href="products">Скасувати</a>
+    }
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Product? product;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        product = await db.Products.AsNoTracking().Include(p => p.Rentals).FirstOrDefaultAsync(p => p.ProductId == Id);
+
+        if (product is null)
+        {
+            Nav.NotFound();
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        // Повторна перевірка: прокат міг з'явитися, поки сторінка була відкрита
+        if (await db.Rentals.AnyAsync(r => r.ProductId == Id))
+        {
+            await OnInitializedAsync();
+            return;
+        }
+
+        await db.Products.Where(p => p.ProductId == Id).ExecuteDeleteAsync();
+        Nav.NavigateTo("products");
+    }
+}

@@ -1,0 +1,44 @@
+@page "/products/{Id:int}/edit"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject RentalRules Rules
+@inject NavigationManager Nav
+
+<PageTitle>Редагування товару</PageTitle>
+
+<h1>Редагування товару</h1>
+
+@if (product is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <ModelForm Model="product" Check="Rules.CheckProductAsync" OnSave="SaveAsync" CancelUrl="@($"products/{Id}")">
+        <ProductFields Product="product" />
+    </ModelForm>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Product? product;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        product = await db.Products.AsNoTracking().FirstOrDefaultAsync(p => p.ProductId == Id);
+
+        if (product is null)
+        {
+            Nav.NotFound();
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Products.Update(product!);
+        await db.SaveChangesAsync();
+        Nav.NavigateTo($"products/{Id}");
+    }
+}

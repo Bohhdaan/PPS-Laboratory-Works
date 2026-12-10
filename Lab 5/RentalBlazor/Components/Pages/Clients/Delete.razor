@@ -1,0 +1,71 @@
+@page "/clients/{Id:int}/delete"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject NavigationManager Nav
+
+<PageTitle>Видалення клієнта</PageTitle>
+
+<h1>Видалення клієнта</h1>
+
+@if (client is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <dl class="row card card-body flex-row mx-0 mb-3">
+        <dt class="col-sm-3">ПІБ</dt>
+        <dd class="col-sm-9">@client.FullName</dd>
+        <dt class="col-sm-3">Паспорт</dt>
+        <dd class="col-sm-9">@client.Passport</dd>
+        <dt class="col-sm-3">Телефон</dt>
+        <dd class="col-sm-9">@client.Phone</dd>
+        <dt class="col-sm-3">Записів прокату</dt>
+        <dd class="col-sm-9 mb-0">@client.Rentals.Count</dd>
+    </dl>
+
+    @if (client.Rentals.Count > 0)
+    {
+        <p class="alert alert-warning">
+            У клієнта є записи прокату, тому видалити його не можна. Спочатку видаліть його прокати.
+        </p>
+        <a class="btn btn-outline-secondary" href="clients/@Id">Назад</a>
+    }
+    else
+    {
+        <p>Ви впевнені, що хочете видалити цього клієнта?</p>
+        <button class="btn btn-danger" @onclick="DeleteAsync">Видалити</button>
+        <a class="btn btn-outline-secondary" href="clients">Скасувати</a>
+    }
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Client? client;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        client = await db.Clients.AsNoTracking().Include(c => c.Rentals).FirstOrDefaultAsync(c => c.ClientId == Id);
+
+        if (client is null)
+        {
+            Nav.NotFound();
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        // Повторна перевірка: прокат міг з'явитися, поки сторінка була відкрита
+        if (await db.Rentals.AnyAsync(r => r.ClientId == Id))
+        {
+            await OnInitializedAsync();
+            return;
+        }
+
+        await db.Clients.Where(c => c.ClientId == Id).ExecuteDeleteAsync();
+        Nav.NavigateTo("clients");
+    }
+}

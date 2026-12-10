@@ -1,0 +1,62 @@
+@typeparam TModel where TModel : class
+
+@* Спільна форма: атрибути валідації моделі + перевірки через базу даних перед збереженням *@
+<EditForm EditContext="editContext" OnSubmit="SubmitAsync" class="card card-body">
+    <DataAnnotationsValidator />
+    <div class="row g-3">
+        @ChildContent
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary" disabled="@saving">Зберегти</button>
+        <a class="btn btn-outline-secondary" href="@CancelUrl">Скасувати</a>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired] public TModel Model { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<TModel, Task<List<FieldError>>> Check { get; set; } = default!;
+    [Parameter, EditorRequired] public EventCallback OnSave { get; set; }
+    [Parameter, EditorRequired] public string CancelUrl { get; set; } = "";
+
+    private EditContext editContext = default!;
+    private ValidationMessageStore messages = default!;
+    private bool saving;
+
+    protected override void OnParametersSet()
+    {
+        if (editContext?.Model != Model)
+        {
+            editContext = new EditContext(Model);
+            messages = new ValidationMessageStore(editContext);
+            // Помилки з бази можуть залежати від кількох полів (наприклад, товар і дати), тому очищаються всі
+            editContext.OnFieldChanged += (_, _) => messages.Clear();
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        messages.Clear();
+        if (!editContext.Validate())
+        {
+            return;
+        }
+
+        saving = true;
+        var errors = await Check(Model);
+        foreach (var error in errors)
+        {
+            messages.Add(editContext.Field(error.Field), error.Message);
+        }
+
+        if (errors.Count > 0)
+        {
+            editContext.NotifyValidationStateChanged();
+            saving = false;
+            return;
+        }
+
+        await OnSave.InvokeAsync();
+        saving = false;
+    }
+}

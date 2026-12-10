@@ -1,0 +1,38 @@
+@page "/rentals/create"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject RentalRules Rules
+@inject NavigationManager Nav
+
+<PageTitle>Оформлення прокату</PageTitle>
+
+<h1>Оформлення прокату</h1>
+
+<ModelForm Model="rental" Check="Rules.CheckRentalAsync" OnSave="SaveAsync" CancelUrl="rentals">
+    <RentalFields Rental="rental" />
+</ModelForm>
+
+@code {
+    // Клієнта або товар можна передати з картки: /rentals/create?clientId=1
+    [SupplyParameterFromQuery] public int? ClientId { get; set; }
+    [SupplyParameterFromQuery] public int? ProductId { get; set; }
+
+    private Rental rental = new();
+
+    protected override void OnInitialized()
+    {
+        rental = new Rental
+        {
+            IssueDate = DateOnly.FromDateTime(DateTime.Today),
+            ClientId = ClientId ?? 0,
+            ProductId = ProductId ?? 0
+        };
+    }
+
+    private async Task SaveAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Rentals.Add(rental);
+        await db.SaveChangesAsync();
+        Nav.NavigateTo($"rentals/{rental.RentalId}");
+    }
+}

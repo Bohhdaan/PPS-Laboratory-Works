@@ -1,0 +1,44 @@
+@page "/clients/{Id:int}/edit"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject RentalRules Rules
+@inject NavigationManager Nav
+
+<PageTitle>Редагування клієнта</PageTitle>
+
+<h1>Редагування клієнта</h1>
+
+@if (client is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <ModelForm Model="client" Check="Rules.CheckClientAsync" OnSave="SaveAsync" CancelUrl="@($"clients/{Id}")">
+        <ClientFields Client="client" />
+    </ModelForm>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Client? client;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        client = await db.Clients.AsNoTracking().FirstOrDefaultAsync(c => c.ClientId == Id);
+
+        if (client is null)
+        {
+            Nav.NotFound();
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Clients.Update(client!);
+        await db.SaveChangesAsync();
+        Nav.NavigateTo($"clients/{Id}");
+    }
+}

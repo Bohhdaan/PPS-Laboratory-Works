@@ -1,0 +1,51 @@
+@page "/rentals"
+@inject IDbContextFactory<RentalContext> DbFactory
+
+<PageTitle>Прокат</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Записи прокату</h1>
+    <a class="btn btn-primary" href="rentals/create">Оформити прокат</a>
+</div>
+
+@if (filter is not null)
+{
+    <p class="alert alert-info">
+        Фільтр: <strong>@filter</strong>.
+        <a href="rentals">Показати всі записи</a>
+    </p>
+}
+
+@if (rentals is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <RentalsTable Rentals="rentals" />
+    <p class="text-muted">Усього записів: @rentals.Count</p>
+}
+
+@code {
+    // Фільтри з рядка запиту: /rentals?active=true
+    [SupplyParameterFromQuery] public bool? Active { get; set; }
+
+    private List<Rental>? rentals;
+    private string? filter;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        var query = db.Rentals.AsNoTracking().Include(r => r.Client).Include(r => r.Product).AsQueryable();
+        filter = null;
+
+        if (Active == true)
+        {
+            query = query.Where(r => r.ReturnDate == null);
+            filter = "товари, які зараз у прокаті";
+        }
+
+        rentals = await query.OrderBy(r => r.IssueDate).ThenBy(r => r.RentalId).ToListAsync();
+    }
+}

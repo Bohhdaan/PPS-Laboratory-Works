@@ -1,0 +1,61 @@
+@page "/products"
+@inject IDbContextFactory<RentalContext> DbFactory
+
+<PageTitle>Товари</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Товари</h1>
+    <a class="btn btn-primary" href="products/create">Додати товар</a>
+</div>
+
+@if (products is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Опис</th>
+                <th class="text-end">Вартість, грн</th>
+                <th class="text-end">За добу, грн</th>
+                <th class="text-end">Прокатів</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in products)
+            {
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.Description</td>
+                    <td class="text-end">@Format.Money(product.Price)</td>
+                    <td class="text-end">@Format.Money(product.DailyRate)</td>
+                    <td class="text-end">@product.Rentals.Count</td>
+                    <td class="text-nowrap text-end">
+                        <a class="btn btn-sm btn-outline-secondary" href="products/@product.ProductId">Деталі</a>
+                        <a class="btn btn-sm btn-outline-primary" href="products/@product.ProductId/edit">Змінити</a>
+                        <a class="btn btn-sm btn-outline-danger" href="products/@product.ProductId/delete">Видалити</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p class="text-muted">Усього товарів: @products.Count</p>
+}
+
+@code {
+    private List<Product>? products;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        products = await db.Products
+            .AsNoTracking()
+            .Include(p => p.Rentals)
+            .OrderBy(p => p.Name)
+            .ToListAsync();
+    }
+}

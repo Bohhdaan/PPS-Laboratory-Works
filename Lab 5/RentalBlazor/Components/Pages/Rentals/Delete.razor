@@ -1,0 +1,48 @@
+@page "/rentals/{Id:int}/delete"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject NavigationManager Nav
+
+<PageTitle>Видалення прокату №@Id</PageTitle>
+
+<h1>Видалення прокату №@Id</h1>
+
+@if (rental is null)
+{
+    <p>Завантаження…</p>
+}
+else
+{
+    <RentalSummary Rental="rental" />
+
+    <p>Ви впевнені, що хочете видалити цей запис прокату?</p>
+    <button class="btn btn-danger" @onclick="DeleteAsync">Видалити</button>
+    <a class="btn btn-outline-secondary" href="rentals">Скасувати</a>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Rental? rental;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        rental = await db.Rentals
+            .AsNoTracking()
+            .Include(r => r.Client)
+            .Include(r => r.Product)
+            .FirstOrDefaultAsync(r => r.RentalId == Id);
+
+        if (rental is null)
+        {
+            Nav.NotFound();
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        await db.Rentals.Where(r => r.RentalId == Id).ExecuteDeleteAsync();
+        Nav.NavigateTo("rentals");
+    }
+}

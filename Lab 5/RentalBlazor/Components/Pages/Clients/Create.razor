@@ -1,0 +1,24 @@
+@page "/clients/create"
+@inject IDbContextFactory<RentalContext> DbFactory
+@inject RentalRules Rules
+@inject NavigationManager Nav
+
+<PageTitle>Новий клієнт</PageTitle>
+
+<h1>Новий клієнт</h1>
+
+<ModelForm Model="client" Check="Rules.CheckClientAsync" OnSave="SaveAsync" CancelUrl="clients">
+    <ClientFields Client="client" />
+</ModelForm>
+
+@code {
+    private Client client = new();
+
+    private async Task SaveAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Clients.Add(client);
+        await db.SaveChangesAsync();
+        Nav.NavigateTo($"clients/{client.ClientId}");
+    }
+}

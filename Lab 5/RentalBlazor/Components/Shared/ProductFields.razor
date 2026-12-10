@@ -1,0 +1,26 @@
+<div class="col-md-6">
+    <label class="form-label" for="name">Назва</label>
+    <InputText id="name" class="form-control" @bind-Value="Product.Name" />
+    <ValidationMessage For="() => Product.Name" />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="price">Вартість товару, грн</label>
+    <InputNumber id="price" class="form-control" step="0.01" @bind-Value="Product.Price"
+                 ParsingErrorMessage="Вартість має бути числом" />
+    <ValidationMessage For="() => Product.Price" />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="dailyRate">Вартість прокату за добу, грн</label>
+    <InputNumber id="dailyRate" class="form-control" step="0.01" @bind-Value="Product.DailyRate"
+                 ParsingErrorMessage="Вартість за добу має бути числом" />
+    <ValidationMessage For="() => Product.DailyRate" />
+</div>
+<div class="col-12">
+    <label class="form-label" for="description">Опис</label>
+    <InputTextArea id="description" class="form-control" rows="3" @bind-Value="Product.Description" />
+    <ValidationMessage For="() => Product.Description" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Product Product { get; set; } = default!;
+}
