@@ -17,6 +17,7 @@ public static class MauiProgram
         builder.Services.AddDbContextFactory<RentalContext>(options => options.UseSqlite($"Data Source={databasePath}"));
         builder.Services.AddSingleton<RentalRules>();
 
+        builder.Services.AddTransient<HomePage>();
         builder.Services.AddTransient<ClientsPage>();
         builder.Services.AddTransient<ClientEditPage>();
         builder.Services.AddTransient<ProductsPage>();

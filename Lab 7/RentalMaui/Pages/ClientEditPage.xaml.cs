@@ -105,8 +105,11 @@ public partial class ClientEditPage : ContentPage, IQueryAttributable
             db.Clients.Update(toSave);
         }
 
-        await db.SaveChangesAsync();
-        await Shell.Current.GoToAsync("..");
+        if (await SafeDb.RunAsync(this, () => db.SaveChangesAsync()))
+        {
+            DataChangedMessage.Send();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 
     private async void OnDeleteClicked(object? sender, EventArgs e)
@@ -125,8 +128,11 @@ public partial class ClientEditPage : ContentPage, IQueryAttributable
             return;
         }
 
-        await db.Clients.Where(c => c.ClientId == _client.ClientId).ExecuteDeleteAsync();
-        await Shell.Current.GoToAsync("..");
+        if (await SafeDb.RunAsync(this, () => db.Clients.Where(c => c.ClientId == _client.ClientId).ExecuteDeleteAsync()))
+        {
+            DataChangedMessage.Send();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 
     private async void OnNewRentalClicked(object? sender, EventArgs e) =>

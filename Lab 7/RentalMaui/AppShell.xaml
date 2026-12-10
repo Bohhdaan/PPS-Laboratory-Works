@@ -12,6 +12,7 @@
        Shell.TabBarUnselectedColor="{StaticResource Muted}">
 
     <TabBar>
+        <ShellContent Title="Головна" Route="home" ContentTemplate="{DataTemplate pages:HomePage}" />
         <ShellContent Title="Клієнти" Route="clients" ContentTemplate="{DataTemplate pages:ClientsPage}" />
         <ShellContent Title="Товари" Route="products" ContentTemplate="{DataTemplate pages:ProductsPage}" />
         <ShellContent Title="Прокат" Route="rentals" ContentTemplate="{DataTemplate pages:RentalsPage}" />

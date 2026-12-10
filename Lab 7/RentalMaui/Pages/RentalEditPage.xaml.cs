@@ -155,8 +155,11 @@ public partial class RentalEditPage : ContentPage, IQueryAttributable
             db.Rentals.Update(rental);
         }
 
-        await db.SaveChangesAsync();
-        await Shell.Current.GoToAsync("..");
+        if (await SafeDb.RunAsync(this, () => db.SaveChangesAsync()))
+        {
+            DataChangedMessage.Send();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 
     private async void OnDeleteClicked(object? sender, EventArgs e)
@@ -167,7 +170,10 @@ public partial class RentalEditPage : ContentPage, IQueryAttributable
         }
 
         await using var db = await _dbFactory.CreateDbContextAsync();
-        await db.Rentals.Where(r => r.RentalId == _rentalId).ExecuteDeleteAsync();
-        await Shell.Current.GoToAsync("..");
+        if (await SafeDb.RunAsync(this, () => db.Rentals.Where(r => r.RentalId == _rentalId).ExecuteDeleteAsync()))
+        {
+            DataChangedMessage.Send();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 }

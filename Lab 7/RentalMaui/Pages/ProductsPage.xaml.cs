@@ -1,10 +1,12 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
 using RentalMaui.Data;
 using RentalMaui.Models;
+using RentalMaui.Services;
 
 namespace RentalMaui.Pages;
 
-public partial class ProductsPage : ContentPage
+public partial class ProductsPage : ContentPage, IRecipient<DataChangedMessage>
 {
     private readonly IDbContextFactory<RentalContext> _dbFactory;
 
@@ -12,12 +14,22 @@ public partial class ProductsPage : ContentPage
     {
         InitializeComponent();
         _dbFactory = dbFactory;
+        WeakReferenceMessenger.Default.Register(this);
     }
+
+    // Отримує повідомлення від форм і оновлює список
+    public async void Receive(DataChangedMessage message) => await LoadAsync();
+
+    private bool _loaded;
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await LoadAsync();
+        if (!_loaded)
+        {
+            _loaded = true;
+            await LoadAsync();
+        }
     }
 
     private async Task LoadAsync()

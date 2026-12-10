@@ -1,3 +1,5 @@
+using RentalMaui.Services;
+
 namespace RentalMaui;
 
 public partial class App : Application
@@ -9,6 +11,11 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new AppShell()) { Title = "Прокат товарів", Width = 1100, Height = 780 };
+        var window = new Window(new AppShell()) { Title = "Прокат товарів", Width = 1100, Height = 780 };
+
+        // Життєвий цикл: після повернення до застосунку списки перечитують дані з бази
+        window.Resumed += (_, _) => DataChangedMessage.Send();
+
+        return window;
     }
 }

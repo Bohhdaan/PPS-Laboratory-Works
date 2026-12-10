@@ -44,7 +44,24 @@
                                 </Label>
                             </VerticalStackLayout>
                             <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
-                                <Label Text="{Binding Cost, StringFormat='{0:0.00} грн', TargetNullValue='у прокаті'}" FontAttributes="Bold" HorizontalOptions="End" />
+                                <!-- Тригери даних: колір і текст статусу залежать від того, чи повернено товар -->
+                                <Border Padding="8,2" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="#DCFCE7" HorizontalOptions="End">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding ReturnDate}" Value="{x:Null}">
+                                            <Setter Property="BackgroundColor" Value="#FEF3C7" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="повернено" FontSize="12" TextColor="#166534">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding ReturnDate}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="у прокаті" />
+                                                <Setter Property="TextColor" Value="#92400E" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                                <Label Text="{Binding Cost, StringFormat='{0:0.00} грн', TargetNullValue='—'}" FontAttributes="Bold" HorizontalOptions="End" />
                                 <Label Text="{Binding Product.DailyRate, StringFormat='{0:0.00} грн/доба'}" Style="{StaticResource Subtitle}" HorizontalOptions="End" />
                                 <Label Text="{Binding Days, StringFormat='діб: {0}'}" Style="{StaticResource Subtitle}" HorizontalOptions="End" />
                             </VerticalStackLayout>

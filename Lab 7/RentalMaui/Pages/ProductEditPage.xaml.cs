@@ -94,8 +94,11 @@ public partial class ProductEditPage : ContentPage, IQueryAttributable
             db.Products.Update(toSave);
         }
 
-        await db.SaveChangesAsync();
-        await Shell.Current.GoToAsync("..");
+        if (await SafeDb.RunAsync(this, () => db.SaveChangesAsync()))
+        {
+            DataChangedMessage.Send();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 
     // Приймає і крапку, і кому як десятковий роздільник
@@ -127,8 +130,11 @@ public partial class ProductEditPage : ContentPage, IQueryAttributable
             return;
         }
 
-        await db.Products.Where(p => p.ProductId == _product.ProductId).ExecuteDeleteAsync();
-        await Shell.Current.GoToAsync("..");
+        if (await SafeDb.RunAsync(this, () => db.Products.Where(p => p.ProductId == _product.ProductId).ExecuteDeleteAsync()))
+        {
+            DataChangedMessage.Send();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 
     private async void OnNewRentalClicked(object? sender, EventArgs e) =>

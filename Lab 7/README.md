@@ -5,10 +5,12 @@
 
 ## Технології
 
-C#, .NET 10, .NET MAUI (Mac Catalyst, Windows), Entity Framework Core + SQLite.
+C#, .NET 10, .NET MAUI (Mac Catalyst, Windows), Entity Framework Core + SQLite,
+`CommunityToolkit.Mvvm` (`WeakReferenceMessenger`).
 
 ## Можливості
 
+- Вкладка **Головна**: кількість клієнтів, товарів, записів прокату, активних прокатів і клієнти з 2+ прокатами.
 - Вкладки **Клієнти**, **Товари**, **Прокат** (Shell TabBar); пошук у кожному списку,
   фільтр «Лише не повернені» для прокатів.
 - Створення, редагування, видалення для всіх трьох сутностей.
@@ -19,7 +21,12 @@ C#, .NET 10, .NET MAUI (Mac Catalyst, Windows), Entity Framework Core + SQLite.
 - Перевірки: обов'язкові поля, формати паспорта (2 великі українські літери + 6 цифр) і телефону
   (`+380XXXXXXXXX`), ціни більші за 0, дата повернення не раніше дати видачі, унікальність паспорта,
   телефону та назви товару, товар недоступний, якщо він уже в прокаті на вибраний період.
-- Клієнта або товар із записами прокату видалити не можна.
+- Клієнта або товар із записами прокату видалити не можна; помилки бази даних показуються в діалозі.
+- **Publish/subscribe**: після збереження чи видалення форма надсилає `DataChangedMessage`
+  (`WeakReferenceMessenger`), і всі списки та головна сторінка оновлюються.
+- **Тригери**: підсвічування поля у фокусі, напівпрозора неактивна кнопка, колір і текст статусу прокату
+  («повернено» / «у прокаті») через `DataTrigger`.
+- **Життєвий цикл**: подія `Window.Resumed` оновлює дані після повернення до застосунку.
 - Дані зберігаються в SQLite (`rental_maui.db` у папці даних застосунку) і не зникають після перезапуску.
   Під час першого запуску створюються тестові дані: 10 клієнтів, 5 товарів, 17 записів прокату.
 
@@ -31,8 +38,8 @@ Lab 7/RentalMaui/
 ├── App.xaml, AppShell.xaml — стилі, вкладки і маршрути
 ├── Models/               — Client, Product, Rental (атрибути валідації)
 ├── Data/                 — RentalContext, тестові дані
-├── Services/             — RentalRules (перевірки через базу), ModelValidator, Format
-├── Pages/                — списки та форми: Clients, ClientEdit, Products, ProductEdit, Rentals, RentalEdit
+├── Services/             — RentalRules (перевірки через базу), ModelValidator, SafeDb, DataChangedMessage, Format
+├── Pages/                — Home, Clients, ClientEdit, Products, ProductEdit, Rentals, RentalEdit
 ├── Platforms/            — MacCatalyst, Windows
 └── Resources/            — іконка і заставка
 ```

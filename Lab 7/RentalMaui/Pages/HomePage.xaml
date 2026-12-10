@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:RentalMaui.Pages"
+             x:Class="RentalMaui.Pages.HomePage"
+             Title="Головна">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource ItemCard}">
+                    <VerticalStackLayout>
+                        <Label Text="Клієнти" Style="{StaticResource Subtitle}" />
+                        <Label x:Name="ClientsCount" FontSize="28" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource ItemCard}">
+                    <VerticalStackLayout>
+                        <Label Text="Товари" Style="{StaticResource Subtitle}" />
+                        <Label x:Name="ProductsCount" FontSize="28" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource ItemCard}">
+                    <VerticalStackLayout>
+                        <Label Text="Записи прокату" Style="{StaticResource Subtitle}" />
+                        <Label x:Name="RentalsCount" FontSize="28" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="3" Style="{StaticResource ItemCard}">
+                    <VerticalStackLayout>
+                        <Label Text="Зараз у прокаті" Style="{StaticResource Subtitle}" />
+                        <Label x:Name="ActiveCount" FontSize="28" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Клієнти з двома і більше прокатами" Style="{StaticResource Title}" />
+            <CollectionView x:Name="RegularClientsList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="pages:RegularClient">
+                        <Border Style="{StaticResource ItemCard}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Phone}" Style="{StaticResource Subtitle}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" VerticalOptions="Center"
+                                       Text="{Binding RentalsCount, StringFormat='прокатів: {0}'}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Оформити прокат" HorizontalOptions="Start" Clicked="OnNewRentalClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
