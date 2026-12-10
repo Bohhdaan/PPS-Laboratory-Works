@@ -1,9 +1,13 @@
+.DS_Store
+__MACOSX/
+*.zip
 bin/
 obj/
 *.db
+*.db-shm
+*.db-wal
 *.db-journal
 *.user
 .vs/
 .vscode/
 .idea/
-.DS_Store
