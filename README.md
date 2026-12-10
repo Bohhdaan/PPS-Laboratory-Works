@@ -11,5 +11,6 @@
 | [Lab 5](Lab%205/) | Blazor | C#, .NET 10, Blazor (Interactive Server), EF Core 10, SQLite, xUnit |
 | [Lab 6](Lab%206/) | Спеціалізований вебсервіс (OData) | C#, .NET 10, ASP.NET Core OData, EF Core 10, SQLite |
 | [Lab 7](Lab%207/) | .NET MAUI | C#, .NET 10, .NET MAUI, EF Core 10, SQLite |
+| [Lab 8](Lab%208/) | ASP.NET Core Web API + TypeScript | C#, .NET 10, Web API, EF Core 10, SQLite, TypeScript |
 
 Інструкції із запуску — у файлі `README.md` кожної лабораторної.

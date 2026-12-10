@@ -1,0 +1,18 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.user
+*.log
+*.tmp
+.env
+.vs/
+.vscode/
+.idea/
+.DS_Store
+node_modules/
+
+# JavaScript генерується з TypeScript під час dotnet build
+RentalApi/wwwroot/js/

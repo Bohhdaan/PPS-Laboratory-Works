@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Прокат товарів</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <header>
+        <div class="brand">Прокат товарів</div>
+        <nav>
+            <button data-section="home" class="active">Головна</button>
+            <button data-section="clients">Клієнти</button>
+            <button data-section="products">Товари</button>
+            <button data-section="rentals">Прокати</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1>Огляд</h1>
+            <div class="stats">
+                <div class="stat"><span>Клієнти</span><strong id="stat-clients">—</strong></div>
+                <div class="stat"><span>Товари</span><strong id="stat-products">—</strong></div>
+                <div class="stat"><span>Записи прокату</span><strong id="stat-rentals">—</strong></div>
+                <div class="stat"><span>Зараз у прокаті</span><strong id="stat-active">—</strong></div>
+                <div class="stat"><span>Дохід за поверненими, грн</span><strong id="stat-income">—</strong></div>
+            </div>
+            <h2>Клієнти з двома і більше прокатами</h2>
+            <table>
+                <thead><tr><th>ПІБ</th><th>Телефон</th><th class="num">Прокатів</th></tr></thead>
+                <tbody id="regular-clients"></tbody>
+            </table>
+            <p><button id="home-add-rental" class="primary">Оформити прокат</button></p>
+        </section>
+
+        <section id="clients" hidden>
+            <div class="toolbar">
+                <h1>Клієнти</h1>
+                <input id="client-search" type="search" placeholder="Пошук: прізвище, ім'я, телефон, паспорт" />
+                <button id="add-client" class="primary">Додати клієнта</button>
+            </div>
+            <table>
+                <thead><tr><th>ПІБ</th><th>Паспорт</th><th>Адреса</th><th>Телефон</th><th></th></tr></thead>
+                <tbody id="client-rows"></tbody>
+            </table>
+            <p id="client-count" class="muted"></p>
+        </section>
+
+        <section id="products" hidden>
+            <div class="toolbar">
+                <h1>Товари</h1>
+                <input id="product-search" type="search" placeholder="Пошук: назва або опис" />
+                <button id="add-product" class="primary">Додати товар</button>
+            </div>
+            <table>
+                <thead><tr><th>Назва</th><th>Опис</th><th class="num">Вартість, грн</th><th class="num">За добу, грн</th><th></th></tr></thead>
+                <tbody id="product-rows"></tbody>
+            </table>
+            <p id="product-count" class="muted"></p>
+        </section>
+
+        <section id="rentals" hidden>
+            <div class="toolbar">
+                <h1>Прокати</h1>
+                <input id="rental-search" type="search" placeholder="Пошук: клієнт або товар" />
+                <select id="rental-status">
+                    <option value="">Усі</option>
+                    <option value="active">У прокаті</option>
+                    <option value="returned">Повернені</option>
+                </select>
+                <button id="add-rental" class="primary">Оформити прокат</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th><th>Клієнт</th><th>Товар</th><th>Видача</th><th>Повернення</th><th>Статус</th>
+                        <th class="num">За добу</th><th class="num">Діб</th><th class="num">Сума, грн</th><th></th>
+                    </tr>
+                </thead>
+                <tbody id="rental-rows"></tbody>
+            </table>
+            <p id="rental-count" class="muted"></p>
+        </section>
+    </main>
+
+    <dialog id="form-dialog">
+        <form id="form">
+            <h2 id="form-title"></h2>
+            <div id="form-errors" class="errors"></div>
+            <div id="form-fields" class="fields"></div>
+            <div class="dialog-actions">
+                <button type="submit" class="primary">Зберегти</button>
+                <button type="button" id="form-cancel">Скасувати</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="details-dialog">
+        <h2 id="details-title"></h2>
+        <div id="details-body"></div>
+        <div class="dialog-actions">
+            <button type="button" id="details-close">Закрити</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast"></div>
+
+    <footer>Лабораторна робота №8 · ASP.NET Core Web API + TypeScript · Варіант №10 «Прокат товарів»</footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
