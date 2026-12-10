@@ -46,7 +46,7 @@ Lab 7/RentalMaui/
 
 ## Запуск на MacBook (Apple Silicon)
 
-Потрібні .NET SDK 10, Xcode (з App Store) і workload MAUI:
+Потрібні .NET SDK 10, Xcode (версії, яку підтримує встановлений workload MAUI) і сам workload MAUI:
 
 ```bash
 sudo xcode-select -s /Applications/Xcode.app

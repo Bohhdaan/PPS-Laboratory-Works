@@ -9,3 +9,11 @@ TestResults/
 .vscode/
 .idea/
 .DS_Store
+*.db-journal
+*.log
+*.tmp
+.env
+*.pfx
+*.p12
+*.keystore
+*.mobileprovision
